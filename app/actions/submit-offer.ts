@@ -61,6 +61,7 @@ export async function submitOffer(
   const timeline = readString(formData, "timeline");
   const condition = readString(formData, "condition");
   const source = readString(formData, "source");
+  const smsConsent = readString(formData, "smsConsent") === "yes";
 
   if (!name || name.length > MAX.name) {
     return { ok: false, error: "Please enter your name." };
@@ -108,6 +109,12 @@ export async function submitOffer(
     ["Timeline", timeline],
     ["Condition notes", condition || "None"],
     ["How they heard about us", source],
+    [
+      "Text message consent",
+      smsConsent
+        ? `Yes, opted in to texts (${new Date().toISOString()})`
+        : "No. Do not text; call or email instead.",
+    ],
   ];
 
   const html = `
@@ -143,7 +150,7 @@ export async function submitOffer(
     console.error("Resend error:", error.message);
     return {
       ok: false,
-      error: "We couldn't send that just now. Please call or text 615-212-5101.",
+      error: `We couldn't send that just now. Please call or text ${SITE.phoneDisplay}.`,
     };
   }
 

@@ -1,10 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { OfferForm } from "@/components/offer-form";
+import { pad, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { sourceSerif } from "@/lib/fonts";
 import { SITE } from "@/lib/site";
-
-const pad = "px-[clamp(18px,5vw,48px)]";
 
 const faqs = [
   {
@@ -49,26 +47,7 @@ const comparison = [
 export default function Home() {
   return (
     <>
-      <header className={`border-b-2 border-ink ${pad}`}>
-        <div className="flex items-center py-4">
-          <Link
-            href="/"
-            className="flex items-center gap-[11px] text-black no-underline hover:text-black"
-          >
-            <Image
-              src="/logo-mark.png"
-              alt=""
-              width={44}
-              height={44}
-              className="block size-11 flex-none"
-              priority
-            />
-            <span className={`${sourceSerif.className} wordmark text-[22px] tracking-[0.02em] text-black`}>
-              Cumberland Acre
-            </span>
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         <section
@@ -228,7 +207,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h2 className={`${sourceSerif.className} mb-5 text-[clamp(25px,3vw,33px)] font-normal tracking-[-0.015em]`}>
               Selling to us vs. listing
             </h2>
@@ -278,35 +257,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className={`border-t-2 border-ink py-[clamp(30px,4vw,48px)] ${pad}`}>
-        <div className="mx-auto flex max-w-[880px] flex-wrap items-baseline justify-between gap-x-10 gap-y-[18px]">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <Image
-                src="/logo-mark.png"
-                alt=""
-                width={34}
-                height={34}
-                className="block size-[34px] flex-none"
-              />
-              <span className={`${sourceSerif.className} wordmark text-[19px]`}>
-                Cumberland Acre
-              </span>
-            </div>
-            <p className="mt-1.5 text-[14.5px] text-muted">
-              Buying and improving property across Middle Tennessee.
-            </p>
-          </div>
-          <div className="grid gap-1 text-[15.5px]">
-            <a href={SITE.phoneHref} className="font-semibold no-underline">
-              {SITE.phoneDisplay}
-            </a>
-            <a href={`mailto:${SITE.email}`} className="no-underline">
-              {SITE.email}
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

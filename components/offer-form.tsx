@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { submitOffer, type OfferState } from "@/app/actions/submit-offer";
 import { sourceSerif } from "@/lib/fonts";
@@ -163,6 +164,24 @@ function OfferFormInner({ onReset }: { onReset: () => void }) {
             {state.error}
           </p>
         ) : null}
+
+        <label className="flex items-start gap-3 text-[14px] leading-[1.6] text-copy">
+          <input
+            type="checkbox"
+            name="smsConsent"
+            value="yes"
+            className="mt-[5px] size-4 flex-none accent-moss"
+          />
+          <span>
+            I agree to receive text messages from {SITE.legalName} at the
+            mobile number I provided about my property inquiry, a possible
+            cash offer, and scheduling a visit or closing. Message frequency
+            varies. Message and data rates may apply. Reply STOP to opt out or
+            HELP for help. Consent is not required to request an offer. See
+            our <Link href="/privacy-policy">Privacy Policy</Link> and{" "}
+            <Link href="/terms">Terms</Link>.
+          </span>
+        </label>
 
         <button
           type="submit"

@@ -54,6 +54,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
   name: SITE.name,
+  legalName: SITE.legalName,
   url: SITE.url,
   telephone: SITE.phoneDisplay,
   email: SITE.email,
